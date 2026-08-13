@@ -44,6 +44,14 @@ const SKILLS: Record<string, { name: string; icon?: string; img?: string }[]> = 
 
 const PROJECTS = [
   {
+    title: "CDC Intelligence Dashboard — SSDC 2026",
+    type: "Data Visualization / Dashboard",
+    description: "Interactive dashboard for the Sebelas Maret Statistics Dashboard Competition (SSDC) 2026, helping CDC manage the full student placement flow — from company talent requests and candidate screening to recruitment monitoring and placement outcomes. Modeled 6 relational tables (79 columns) across 8 business tasks.",
+    stack: ["Power BI", "Data Modeling", "Data Analysis", "Dashboard Design", "Data Storytelling"],
+    year: "2026",
+    images: ["/CDC.png"],
+  },
+  {
     title: "Internship Portal System (EarlyPath)",
     type: "Fullstack Web App",
     description: "AI-powered multi-tenant SaaS Internship Management System with REST APIs, multi-tenant architecture, CV screening automation, dynamic certificate generation with FabricJS, and role-based authorization — built at PT. Otak Kanan.",
@@ -148,6 +156,13 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   // ── INTERNSHIP ──
+    { role:"Marketing Intern", org:"Edumingo · Internship (Remote)", period:"Jul 2026 – Aug 2026", category:"Internship",
+    img:"/edumingo.png",
+    bullets:[
+      "Assisted in social media content creation, content planning, and trend research for digital marketing initiatives",
+      "Supported copywriting and campaign execution to increase audience engagement",
+    ]},
+
   { role:"Full Stack Web Developer", org:"PT. Otak Kanan · Internship", period:"Feb 2026 – Present", category:"Internship",
     img:"/otakkanan.jpeg", // ← taruh foto di public/
     bullets:[
@@ -158,6 +173,12 @@ const EXPERIENCE = [
     ]},
 
   // ── PROFESSIONAL ──
+  { role:"Data Annotator", org:"ConsultBae · Freelance", period:"Jul 2026 – Present", category:"Professional",
+    img:"/consultbae.jpeg",
+    bullets:[
+      "Working as a freelance data annotator for ConsultBae",
+    ]},
+
   { role:"Campus Ambassador", org:"Poplite by Populix · Part-time", period:"Jan 2025 – Apr 2025", category:"Professional",
     img:"/popsurvey.jpeg",
     bullets:[
@@ -211,7 +232,7 @@ const AWARDS = [
     org: "Narasi Academy × Australian Embassy",
     year: "Jun 2025",
     desc: 'Selected as 1 of 10 student press organizations nationwide. Produced "Scroll, Like, Repeat", a multimedia journalism project on Gen Z mental health & social media, showcased at the Australian Embassy Wall of Fame.',
-    color: "var(--accent)",
+    color: "#A8402D",
     img: "/narasi.jpeg"
   },
   {
@@ -327,7 +348,7 @@ export default function Home() {
               </div>
               {/* Stats */}
               <div className="animate-fade-up delay-400" style={{ display:"flex",gap:0,borderTop:"1px solid #D4CFC8",paddingTop:32,maxWidth:480 }}>
-                {[{n:"3.62",label:"GPA / 4.00"},{n:"6+",label:"Projects Built"},{n:"4×",label:"Awarded"}].map((s,i) => (
+                {[{n:"3.66",label:"GPA / 4.00"},{n:"6+",label:"Projects Built"},{n:"4×",label:"Awarded"}].map((s,i) => (
                   <div key={s.n} style={{ flex:1,paddingRight:24,borderRight: i < 2 ? "1px solid #E8E3DA" : "none",paddingLeft: i > 0 ? 24 : 0 }}>
                     <div className="serif" style={{ fontSize:38,fontWeight:400,color:"var(--ink)",lineHeight:1 }}>{s.n}</div>
                     <div style={{ fontSize:12,color:"var(--ink-faint)",marginTop:6,letterSpacing:"0.02em" }}>{s.label}</div>
@@ -426,9 +447,14 @@ export default function Home() {
           ].map(cat => (
             <div key={cat.key} style={{ marginBottom:52 }}>
               <p style={{ fontSize:11,letterSpacing:"0.15em",textTransform:"uppercase",color:"var(--accent)",fontWeight:500,marginBottom:20 }}>{cat.label}</p>
-              <div>
+              <div style={{ position:"relative", paddingLeft:32, borderLeft:"2px solid rgba(245,240,232,0.15)" }}>
                 {EXPERIENCE.filter(e=>e.category===cat.key).map(e => (
-                  <div key={e.role} style={{ padding:"24px 0",borderBottom:"1px solid rgba(245,240,232,0.08)" }}>
+                  <div key={e.role} style={{ position:"relative", paddingBottom:36 }}>
+                    <div style={{
+                      position:"absolute", left:-39, top:4,
+                      width:14, height:14, borderRadius:"50%",
+                      background:"var(--accent)", border:"3px solid var(--ink)",
+                    }} />
                     <div style={{ display:"flex",gap:20,alignItems:"flex-start" }}>
                       {e.img && (
                         <img
@@ -442,9 +468,9 @@ export default function Home() {
                         <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:8,marginBottom:4 }}>
                           <div>
                             <h3 style={{ fontSize:17,fontWeight:500,color:"var(--cream)" }}>{e.role}</h3>
-                            <p style={{ fontSize:14,color:"var(--accent)",marginTop:2 }}>{e.org}</p>
+                            <p style={{ fontSize:14,color:"#E8896D",marginTop:2,fontWeight:500 }}>{e.org}</p>
                           </div>
-                          <span style={{ fontSize:12,color:"rgba(245,240,232,0.35)",whiteSpace:"nowrap",marginTop:4 }}>{e.period}</span>
+                          <span style={{ fontSize:12,color:"rgba(245,240,232,0.55)",whiteSpace:"nowrap",marginTop:4 }}>{e.period}</span>
                         </div>
                         <ul style={{ marginTop:12,paddingLeft:0,listStyle:"none" }}>
                           {e.bullets.map((b,i) => (
@@ -470,7 +496,7 @@ export default function Home() {
               <p style={{ color:"rgba(245,240,232,0.5)",fontSize:14,marginTop:4 }}>S1 Information Systems · Aug 2023 – Present</p>
             </div>
             <div style={{ textAlign:"right" }}>
-              <div className="serif" style={{ fontSize:36,color:"var(--cream)" }}>3.62</div>
+              <div className="serif" style={{ fontSize:36,color:"var(--cream)" }}>3.66</div>
               <div style={{ fontSize:12,color:"rgba(245,240,232,0.4)" }}>GPA / 4.00</div>
             </div>
           </div>
@@ -514,7 +540,7 @@ export default function Home() {
           <p className="section-label" style={{ marginBottom:8 }}>Recognition</p>
           <div style={{ display:"flex", alignItems:"baseline", justifyContent:"space-between", marginBottom:40, flexWrap:"wrap", gap:12 }}>
             <h2 className="serif" style={{ fontSize:38, fontWeight:400 }}>Honors & Awards</h2>
-            <span style={{ fontSize:13, color:"var(--ink-faint)" }}>{AWARDS.length} achievements</span>
+            <span style={{ fontSize:13, color:"var(--ink-muted)" }}>{AWARDS.length} achievements</span>
           </div>
 
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))", gap:20 }}>
@@ -612,8 +638,8 @@ export default function Home() {
           </div>
           <hr style={{ borderColor:"rgba(245,240,232,0.1)",marginBottom:24,border:"none",borderTop:"1px solid rgba(245,240,232,0.1)" }} />
           <div style={{ display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:12 }}>
-            <p style={{ fontSize:13,color:"rgba(245,240,232,0.35)" }}>© 2026 Jovana Martatilova</p>
-            <p style={{ fontSize:13,color:"rgba(245,240,232,0.35)" }}>Surabaya, East Java, Indonesia</p>
+            <p style={{ fontSize:13,color:"rgba(245,240,232,0.5)" }}>© 2026 Jovana Martatilova</p>
+<p style={{ fontSize:13,color:"rgba(245,240,232,0.5)" }}>Surabaya, East Java, Indonesia</p>
           </div>
         </div>
       </section>
