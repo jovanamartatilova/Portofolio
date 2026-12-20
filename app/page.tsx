@@ -49,7 +49,7 @@ const PROJECTS = [
     description: "Interactive dashboard for the Sebelas Maret Statistics Dashboard Competition (SSDC) 2026, helping CDC manage the full student placement flow — from company talent requests and candidate screening to recruitment monitoring and placement outcomes. Modeled 6 relational tables (79 columns) across 8 business tasks.",
     stack: ["Power BI", "Data Modeling", "Data Analysis", "Dashboard Design", "Data Storytelling"],
     year: "2026",
-    images: ["/CDC.png"],
+    images: ["/cdc.png"],
   },
   {
     title: "Internship Portal System (EarlyPath)",
@@ -163,7 +163,7 @@ const EXPERIENCE = [
       "Supported copywriting and campaign execution to increase audience engagement",
     ]},
 
-  { role:"Full Stack Web Developer", org:"PT. Otak Kanan · Internship", period:"Feb 2026 – Present", category:"Internship",
+  { role:"Full Stack Web Developer", org:"PT. Otak Kanan · Internship", period:"Feb – June 2026", category:"Internship",
     img:"/otakkanan.jpeg", // ← taruh foto di public/
     bullets:[
       "Developing an AI-powered multi-tenant SaaS Internship Management System using Laravel and ReactJS",
@@ -173,12 +173,6 @@ const EXPERIENCE = [
     ]},
 
   // ── PROFESSIONAL ──
-  { role:"Data Annotator", org:"ConsultBae · Freelance", period:"Jul 2026 – Present", category:"Professional",
-    img:"/consultbae.jpeg",
-    bullets:[
-      "Working as a freelance data annotator for ConsultBae",
-    ]},
-
   { role:"Campus Ambassador", org:"Poplite by Populix · Part-time", period:"Jan 2025 – Apr 2025", category:"Professional",
     img:"/popsurvey.jpeg",
     bullets:[
@@ -187,7 +181,7 @@ const EXPERIENCE = [
     ]},
 
   // ── CAMPUS ──
-  { role:"Head of Human Resources Department", org:"LPM FORMAT FST · Universitas Airlangga", period:"Mar 2025 – Present", category:"Campus",
+  { role:"Head of Human Resources Department", org:"LPM FORMAT FST · Universitas Airlangga", period:"Mar 2025 – Jan 2026", category:"Campus",
     img:"/format.jpeg",
     bullets:[
       "Leading HR strategy for LPM FORMAT, the official student press organization of FST UNAIR",
